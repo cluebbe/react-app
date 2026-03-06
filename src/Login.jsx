@@ -6,21 +6,25 @@ import './Login.css';
 const Login = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
   const { login } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    login(username, password);
-    setTimeout(() => {
-        navigate('/dashboard');
-        window.location.reload();
-      }, 500); // Wait 0.5s before navigating.
+    try {
+      await login(username, password);
+      navigate('/dashboard');
+      window.location.reload();
+    } catch (err) {
+      setError('Invalid username or password');
+    }
   };
 
   return (
     <div className="login-container">
       <h1 className="title">Login</h1>
+      {error && <div className="error-alert">{error}</div>}
       <form onSubmit={handleSubmit} className="login-form">
         <input
           type="text"

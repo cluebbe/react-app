@@ -15,7 +15,7 @@ const useAuth = () => {
 
   const login = (username, password) => {
     const credentials = btoa(`${username}:${password}`);
-    fetch('http://localhost:3000/user', {
+    return fetch('http://localhost:3000/user', {
       headers: { 'Authorization': `Basic ${credentials}` },
     })
       .then(response => {
@@ -31,7 +31,10 @@ const useAuth = () => {
         localStorage.setItem('authToken', credentials);
         localStorage.setItem('userRole', data.role);
       })
-      .catch(error => console.error('Login failed:', error));
+      .catch(error => {
+        console.error('Login failed:', error);
+        throw error; // Re-throw to allow caller to handle
+      });
   };
 
   const logout = () => {

@@ -9,6 +9,15 @@
   margin-bottom: 1rem;
 }
 
+.error-alert {
+  color: red;
+  background-color: #ffe6e6;
+  border: 1px solid red;
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
 .login-form {
   display: flex;
   flex-direction: column;
